@@ -1,361 +1,346 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Coursi — AI-powered course management for students. Sync assignments from Canvas LMS and BYU Learning Suite, chat with an AI tutor about your course materials, and stay on top of everything.">
-    <meta name="author" content="Coursi">
-    <meta name="theme-color" content="#0a0e17">
-    <title>Coursi — AI-Powered Course Management for Students</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coursi — coursework assistant for Canvas and BYU Learning Suite</title>
+<meta name="description" content="Coursi pulls your courses, assignments and files out of Canvas and BYU Learning Suite and puts them in one place. Ask a question about your own materials and it answers, naming the file the answer came from. Free on the App Store.">
+<meta name="author" content="Coursi">
+<meta name="theme-color" content="#FAFAFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D0D11" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://coursi.dev/">
+<link rel="icon" href="assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="styles.css">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://coursi.dev/">
+<meta property="og:title" content="Coursi — ask your course files anything">
+<meta property="og:description" content="Canvas and BYU Learning Suite in one app. Ask a question about your own course materials and get an answer that names the file it came from.">
+<meta property="og:image" content="https://coursi.dev/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Coursi",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "iOS 15.0 or later",
+  "url": "https://apps.apple.com/us/app/coursi/id6759300377",
+  "author": { "@type": "Person", "name": "Tyler Judson" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="nav">
-        <div class="nav-container">
-            <a href="#" class="nav-logo">Coursi</a>
-            <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')" aria-label="Toggle navigation">&#9776;</button>
-            <div class="nav-links">
-                <a href="#features">Features</a>
-                <a href="#how-it-works">How It Works</a>
-                <a href="#pricing">Pricing</a>
-                <a href="#download" class="nav-cta">Download</a>
-            </div>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/">
+      <img src="assets/icon-256.png" alt="" width="28" height="28">
+      Coursi
+    </a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#privacy">Your data</a>
+      <a href="#pricing">Pricing</a>
+      <a class="nav-cta" href="https://apps.apple.com/us/app/coursi/id6759300377">Get&nbsp;the&nbsp;app</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- ── hero ─────────────────────────────────────────────────────────────── -->
+<section class="hero v-center">
+  <div class="wrap hero-grid">
+    <div>
+      <img class="hero-icon" src="assets/icon-512.png" alt="" width="96" height="96">
+      <h1>Canvas and Learning Suite,<br>finally in one app.</h1>
+      <p class="lede">Every class you are taking, every due date, every file — in one list you
+         can ask questions of.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://apps.apple.com/us/app/coursi/id6759300377">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          Download on the App&nbsp;Store
+        </a>
+        <a class="btn btn-quiet" href="#features">See how it works</a>
+      </div>
+      <p class="hero-fine">Free, with optional subscriptions &middot; Requires iOS 15 or later</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── showcase ────────────────────────────────────────────────────────── -->
+<section id="features">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow">What it does</p>
+      <h2>Your classes, gathered and searchable</h2>
+      <p class="lede">Coursi signs in to Canvas and BYU Learning Suite, pulls down what is there,
+         and keeps it current — so the work of finding things stops being your job.</p>
+    </div>
+    <div class="showcase">
+      <figure>
+        <div class="phone">
+          <img src="assets/screen-courses.webp" width="600" height="1303" loading="lazy"
+               alt="Coursi's course list — Calculus 2, General Chemistry, Introduction to Computer Science, World Civilization Since 1500, Writing and Rhetoric — each tagged Canvas or Learning Suite.">
         </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section class="project-hero">
-        <div class="hero-container">
-            <img src="coursiicon.png" alt="Coursi" class="app-icon-placeholder">
-            <h1 class="project-title">Coursi</h1>
-            <p class="project-subtitle">AI-Powered Course Management for Students</p>
-            <p class="hero-description">
-                Sync your courses from Canvas LMS and BYU Learning Suite, then ask an AI tutor anything about your course materials. Assignments, announcements, grades, documents — all in one place.
-            </p>
-            <div class="project-badge-container">
-                <span class="hero-badge badge-platform">iOS</span>
-                <span class="hero-badge badge-platform">Android</span>
-                <span class="hero-badge badge-platform">Windows</span>
-                <span class="hero-badge badge-platform">macOS</span>
-            </div>
-            <div class="hero-cta-group">
-                <a href="#download" class="btn btn-primary">Download Now</a>
-                <a href="#features" class="btn btn-secondary">Learn More</a>
-            </div>
+        <figcaption><strong>Both systems, one list</strong>
+          Every class you are enrolled in, whichever system it lives in, tagged so you know
+          where it came from.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone">
+          <img src="assets/screen-calendar.webp" width="600" height="1303" loading="lazy"
+               alt="Coursi's week view with lectures, study blocks and deadlines laid out by hour, colour-coded per course.">
         </div>
-    </section>
-
-    <!-- Features Section -->
-    <section class="content-section" id="features">
-        <h2 class="section-title section-title-centered">Everything You Need to Succeed</h2>
-        <p class="section-description section-description-centered">
-            Coursi brings together course management and AI-powered tutoring in one seamless experience.
-        </p>
-        <div class="features-grid">
-            <div class="feature-card">
-                <span class="feature-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-light)"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg></span>
-                <h3 class="feature-title">Assignment Sync</h3>
-                <p class="feature-description">
-                    Automatically sync assignments, grades, and announcements from Canvas LMS and BYU Learning Suite. See everything in a unified dashboard with smart deadline tracking.
-                </p>
-            </div>
-            <div class="feature-card">
-                <span class="feature-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-light)"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg></span>
-                <h3 class="feature-title">AI Chat Tutor</h3>
-                <p class="feature-description">
-                    Ask questions about your course materials and get instant, context-aware answers with source citations. Powered by RAG technology with support for OpenAI, Anthropic, and Google models.
-                </p>
-            </div>
-            <div class="feature-card">
-                <span class="feature-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-light)"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
-                <h3 class="feature-title">Smart Documents</h3>
-                <p class="feature-description">
-                    Automatically process and index PDFs, Word documents, PowerPoint slides, and Excel files. Upload your own materials or let Coursi sync them from your courses.
-                </p>
-            </div>
-            <div class="feature-card">
-                <span class="feature-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-light)"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
-                <h3 class="feature-title">Multi-Platform</h3>
-                <p class="feature-description">
-                    Native apps for iOS, Android, Windows, and macOS. A consistent, high-performance experience on whichever device you prefer.
-                </p>
-            </div>
-            <div class="feature-card">
-                <span class="feature-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-light)"><path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/></svg></span>
-                <h3 class="feature-title">Cloud Sync</h3>
-                <p class="feature-description">
-                    Sync your data across up to 5 devices with secure magic-link authentication. Start studying on your laptop and pick up right where you left off on your phone.
-                </p>
-            </div>
-            <div class="feature-card">
-                <span class="feature-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-light)"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>
-                <h3 class="feature-title">Privacy First</h3>
-                <p class="feature-description">
-                    Your course data stays local on your device. LMS credentials are stored in encrypted secure storage and never sent to our servers. Bring your own API keys for full control.
-                </p>
-            </div>
+        <figcaption><strong>Every due date, one calendar</strong>
+          Across every class, colour-coded. Move your own work around without touching
+          what the instructor set.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone">
+          <img src="assets/screen-documents.webp" width="600" height="1303" loading="lazy"
+               alt="Coursi's document library: syllabi, readings, rubrics and study guides from every course in one searchable list.">
         </div>
-    </section>
-
-    <!-- How It Works -->
-    <section class="content-section" id="how-it-works">
-        <h2 class="section-title section-title-centered">How It Works</h2>
-        <p class="section-description section-description-centered">
-            Get up and running in minutes. Three simple steps to transform your study workflow.
-        </p>
-        <div class="steps-container">
-            <div class="step-item">
-                <div class="step-number">1</div>
-                <h3 class="step-title">Connect Your Courses</h3>
-                <p class="step-description">
-                    Link your Canvas LMS account with an API token and sign in to BYU Learning Suite. Coursi handles the rest.
-                </p>
-            </div>
-            <div class="step-item">
-                <div class="step-number">2</div>
-                <h3 class="step-title">Sync Everything</h3>
-                <p class="step-description">
-                    Coursi automatically pulls in your courses, assignments, announcements, grades, documents, and syllabi.
-                </p>
-            </div>
-            <div class="step-item">
-                <div class="step-number">3</div>
-                <h3 class="step-title">Ask the AI</h3>
-                <p class="step-description">
-                    Chat with an AI tutor that understands your actual course materials. Get cited answers, study help, and concept explanations instantly.
-                </p>
-            </div>
+        <figcaption><strong>Every file, one library</strong>
+          PDFs, Word, PowerPoint, Excel, plain text and web pages — read in and indexed on
+          your device. Photograph a paper handout and it lands in the right course.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone">
+          <img src="assets/screen-dashboard.webp" width="600" height="1303" loading="lazy"
+               alt="Coursi's dashboard listing what is overdue, due today and due this week across every course.">
         </div>
-    </section>
+        <figcaption><strong>Everything, in the order it is due</strong>
+          Overdue first, then today, then the week. Mark work done, add your own tasks
+          beside the ones that were scraped.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
-    <!-- AI Chat Detail -->
-    <section class="content-section">
-        <h2 class="section-title">Intelligent AI Tutoring</h2>
-        <p class="section-description">
-            Coursi's AI chat goes beyond generic answers. It uses Retrieval-Augmented Generation (RAG) to search your actual course documents and provide responses grounded in your specific materials.
-        </p>
-        <div class="professional-features">
-            <div class="pro-feature-item">
-                <h3 class="pro-feature-title">Source Citations</h3>
-                <p class="pro-feature-description">
-                    Every answer includes citations linking back to the exact documents and passages used. Verify the AI's response against your original materials with a single tap.
-                </p>
-            </div>
-            <div class="pro-feature-item">
-                <h3 class="pro-feature-title">Multiple AI Providers</h3>
-                <p class="pro-feature-description">
-                    Choose from OpenAI (GPT-4o), Anthropic (Claude), or Google (Gemini). Switch between models on the fly and find the one that works best for your subject.
-                </p>
-            </div>
-            <div class="pro-feature-item">
-                <h3 class="pro-feature-title">Smart Suggested Prompts</h3>
-                <p class="pro-feature-description">
-                    Not sure where to start? Use built-in prompts to explain concepts, summarize readings, quiz yourself on material, or even pre-grade an assignment before submission.
-                </p>
-            </div>
-            <div class="pro-feature-item">
-                <h3 class="pro-feature-title">Persistent Conversations</h3>
-                <p class="pro-feature-description">
-                    Your chat history is saved and synced across devices. Edit previous messages, regenerate responses, and pick up study sessions right where you left off.
-                </p>
-            </div>
+<!-- ── small grid ───────────────────────────────────────────────────────── -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2 class="visually-quiet">And the rest of it</h2>
+    <div class="grid-3">
+      <div class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        <h3>Answers that cite</h3>
+        <p>Every reply names the document and passage behind it, so you can check it against
+           the original instead of taking its word.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6 6 .9-4.5 4.3 1.1 6.2L12 16.5 6.4 19.4l1.1-6.2L3 8.9 9 8z"/></svg>
+        <h3>Your choice of model</h3>
+        <p>Models from OpenAI, Anthropic and Google. Switch between them per conversation,
+           or supply your own API key and use Coursi as the front end.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <h3>Across your devices</h3>
+        <p>Sign in with a link sent to your email — no password. Your chats, notes and
+           scheduling follow you to up to five devices.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 019-9 9 9 0 019 9 9 9 0 01-9 9 9 9 0 01-9-9z"/><path d="M12 7v5l3 2"/></svg>
+        <h3>Readable offline</h3>
+        <p>Your coursework is stored on the device, so the screens that show it open with
+           no signal at all.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+        <h3>Track what's done</h3>
+        <p>Mark work complete, add your own tasks alongside the ones that were scraped, and
+           see what is actually left.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h12"/></svg>
+        <h3>It stays current</h3>
+        <p>Coursi re-checks your courses in the background and brings in what changed —
+           new assignments, new files, new announcements.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── the proof ───────────────────────────────────────────────────────── -->
+<section class="band">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow" style="color:#7FB0FF">The part that matters</p>
+      <h2>Answers you can check</h2>
+      <p class="lede">Ask about a reading, a rubric, a grading scheme. Coursi searches the files
+         from that course and answers out of them — then names the file it used, so you can go
+         and read the passage yourself.</p>
+    </div>
+    <div class="answer-card">
+      <img src="assets/answer-card.webp" width="900" height="755" loading="lazy"
+           alt="A Coursi exchange: asked how a CHEM 105 grade is calculated, it answers that homework is 20% of the final grade, the two midterms together 40%, laboratory reports 15% and the final examination 25% — and cites the CHEM 105 syllabus beneath the answer.">
+  </div>
+</section>
+
+<!-- ── what leaves the device ───────────────────────────────────────────── -->
+<section id="privacy">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Your data</p>
+      <h2>What stays on your device, and what doesn't</h2>
+      <p class="lede">A specific answer is worth more than a reassuring one, so here is the
+         whole of it.</p>
+    </div>
+    <div class="leaves">
+
+      <div class="leaves-row mark-stay">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        <div>
+          <h3>Your coursework is never uploaded to Coursi</h3>
+          <p>Courses, assignments, announcements, files and the search index are all built on
+             your device and stay there. Coursi's servers have no copy and no way to ask for
+             one.</p>
         </div>
-    </section>
+      </div>
 
-    <!-- Document Processing -->
-    <section class="content-section">
-        <h2 class="section-title">Powerful Document Processing</h2>
-        <p class="section-description">
-            Coursi doesn't just store your documents — it understands them. Every file is processed, chunked, and embedded into a vector database for instant semantic search.
-        </p>
-        <div class="professional-features">
-            <div class="pro-feature-item">
-                <h3 class="pro-feature-title">Auto-Sync from Courses</h3>
-                <p class="pro-feature-description">
-                    Documents are automatically pulled from Canvas modules, Learning Suite content pages, syllabi, and even external links referenced in your courses. No manual uploading needed.
-                </p>
-            </div>
-            <div class="pro-feature-item">
-                <h3 class="pro-feature-title">Multi-Format Support</h3>
-                <p class="pro-feature-description">
-                    Process PDFs, Word documents (DOCX), PowerPoint presentations (PPTX), Excel spreadsheets (XLSX), plain text, Markdown, and HTML. Upload your own study materials too.
-                </p>
-            </div>
-            <div class="pro-feature-item">
-                <h3 class="pro-feature-title">Vector Search</h3>
-                <p class="pro-feature-description">
-                    Documents are semantically chunked and embedded using OpenAI's embedding models, then stored in a local HNSW vector index for lightning-fast similarity search — all on your device.
-                </p>
-            </div>
+      <div class="leaves-row mark-stay">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 2l-2 2m-7.6 7.6a5 5 0 11-7 7 5 5 0 017-7zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3"/></svg>
+        <div>
+          <h3>Your Canvas and Learning Suite sign-in never leaves the device</h3>
+          <p>It is held in the system keychain and used only to talk to your school. It is
+             never sent to Coursi.</p>
         </div>
-    </section>
+      </div>
 
-    <!-- Pricing Section -->
-    <section class="content-section" id="pricing">
-        <h2 class="section-title section-title-centered">Simple, Flexible Pricing</h2>
-        <p class="section-description section-description-centered">
-            Start free and upgrade when you're ready. Or bring your own API keys for unlimited access.
-        </p>
-
-        <!-- Billing Toggle -->
-        <div class="billing-toggle">
-            <span class="billing-label billing-label-active" id="monthly-label">Monthly</span>
-            <button class="toggle-switch" id="billing-toggle" aria-label="Toggle annual billing">
-                <span class="toggle-knob"></span>
-            </button>
-            <span class="billing-label" id="annual-label">Annual <span class="billing-save">Save 20%</span></span>
+      <div class="leaves-row mark-go">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <div>
+          <h3>When you ask a question, the passage it matched goes to the AI model</h3>
+          <p>That is how the answer can be about your actual materials. If you have supplied
+             your own API key it goes straight to that provider under your key. Otherwise it
+             goes through Coursi, which forwards it and stores nothing. Coursi never sends
+             your coursework anywhere on its own.</p>
         </div>
+      </div>
 
-        <div class="pricing-grid">
-            <div class="pricing-card">
-                <h3 class="pricing-name">Free</h3>
-                <div class="pricing-price" data-monthly="0" data-annual="0">$0</div>
-                <p class="pricing-description">Get started at no cost</p>
-                <ul class="pricing-features">
-                    <li>20 AI messages per month</li>
-                    <li>3 document syncs</li>
-                    <li>1 device</li>
-                    <li>Assignment &amp; grade sync</li>
-                    <li>14-day trial of premium</li>
-                </ul>
-                <a href="#download" class="btn btn-secondary" style="width:100%;text-align:center;">Get Started</a>
-            </div>
-            <div class="pricing-card">
-                <h3 class="pricing-name">Coursi AI</h3>
-                <div class="pricing-price" data-monthly="10" data-annual="8">$10<span>/mo</span></div>
-                <p class="pricing-description">For everyday studying</p>
-                <ul class="pricing-features">
-                    <li>200 small model messages/mo</li>
-                    <li>20 large model messages/mo</li>
-                    <li>Unlimited document sync</li>
-                    <li>Up to 5 devices</li>
-                    <li>Cloud sync across devices</li>
-                </ul>
-                <a href="#download" class="btn btn-secondary" style="width:100%;text-align:center;">Get Started</a>
-            </div>
-            <div class="pricing-card featured">
-                <h3 class="pricing-name">Coursi AI Pro</h3>
-                <div class="pricing-price" data-monthly="15" data-annual="12">$15<span>/mo</span></div>
-                <p class="pricing-description">For power users</p>
-                <ul class="pricing-features">
-                    <li>500 small model messages/mo</li>
-                    <li>100 large model messages/mo</li>
-                    <li>Unlimited document sync</li>
-                    <li>Up to 5 devices</li>
-                    <li>Priority support</li>
-                </ul>
-                <a href="#download" class="btn btn-primary" style="width:100%;text-align:center;">Get Started</a>
-            </div>
-            <div class="pricing-card">
-                <h3 class="pricing-name">BYOK</h3>
-                <div class="pricing-price" data-monthly="5" data-annual="4">$5<span>/mo</span></div>
-                <p class="pricing-description">Bring Your Own Keys</p>
-                <ul class="pricing-features">
-                    <li>Unlimited AI messages</li>
-                    <li>Unlimited document sync</li>
-                    <li>Up to 5 devices</li>
-                    <li>Use your own OpenAI, Anthropic, or Google API keys</li>
-                    <li>Full data privacy — no proxy</li>
-                </ul>
-                <a href="#download" class="btn btn-secondary" style="width:100%;text-align:center;">Get Started</a>
-            </div>
+      <div class="leaves-row mark-go">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/></svg>
+        <div>
+          <h3>Your chat history is stored so it can reach your other devices</h3>
+          <p>Conversations, your own notes and your scheduling sync through Coursi, and an
+             answer may quote the passage that produced it. Coursi is not zero-knowledge and
+             will not claim to be. Deleting your account deletes it.</p>
         </div>
-    </section>
+      </div>
 
-    <!-- Download Section -->
-    <section class="download-section" id="download">
-        <div class="download-container">
-            <h2 class="section-title section-title-centered">Download Coursi</h2>
-            <p class="section-description section-description-centered">
-                Available on all major platforms. Download now and start studying smarter.
-            </p>
-            <div class="download-buttons">
-                <a href="#" class="btn-download btn-ios">
-                    <svg class="platform-icon" viewBox="0 0 24 24" fill="currentColor" style="color: var(--accent-light);">
-                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-                    </svg>
-                    <div class="btn-download-content">
-                        <span class="btn-download-label">iOS</span>
-                        <span class="btn-download-sublabel">Coming Soon</span>
-                    </div>
-                </a>
-                <a href="#" class="btn-download btn-android">
-                    <svg class="platform-icon" viewBox="0 0 24 24" fill="currentColor" style="color: var(--green-accent);">
-                        <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 00-8.94 0L5.65 5.67c-.19-.29-.55-.38-.84-.22-.31.16-.42.54-.26.85L6.4 9.48A10.78 10.78 0 002 18h20a10.78 10.78 0 00-4.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/>
-                    </svg>
-                    <div class="btn-download-content">
-                        <span class="btn-download-label">Android</span>
-                        <span class="btn-download-sublabel">Coming Soon</span>
-                    </div>
-                </a>
-                <a href="#" class="btn-download btn-windows">
-                    <svg class="platform-icon" viewBox="0 0 24 24" fill="currentColor" style="color: #00adef;">
-                        <path d="M3 12V6.5l8-1.1V12H3zm0 .5h8v6.6l-8-1.1V12.5zM11.5 5.3l9.5-1.3v8h-9.5V5.3zM21 12.5h-9.5v6.7l9.5 1.3v-8z"/>
-                    </svg>
-                    <div class="btn-download-content">
-                        <span class="btn-download-label">Windows</span>
-                        <span class="btn-download-sublabel">Coming Soon</span>
-                    </div>
-                </a>
-                <a href="#" class="btn-download btn-macos">
-                    <svg class="platform-icon" viewBox="0 0 24 24" fill="currentColor" style="color: var(--text-secondary);">
-                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-                    </svg>
-                    <div class="btn-download-content">
-                        <span class="btn-download-label">macOS</span>
-                        <span class="btn-download-sublabel">Coming Soon</span>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-container">
-            <div class="footer-links">
-                <a href="terms.html">Terms of Use</a>
-                <a href="privacy.html">Privacy Policy</a>
-                <a href="mailto:support@coursi.dev">Contact</a>
-            </div>
-            <p class="footer-copyright">&copy; 2026 Coursi</p>
-        </div>
-    </footer>
+<!-- ── pricing ──────────────────────────────────────────────────────────── -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow">Pricing</p>
+      <h2>Start free. Pay when it earns it.</h2>
+      <p class="lede">AI usage is metered in credits, because a question about one slide and a
+         question about a whole reading list are not the same size.</p>
+    </div>
 
-    <script>
-        // Close mobile nav when a link is clicked
-        document.querySelectorAll('.nav-links a').forEach(function(link) {
-            link.addEventListener('click', function() {
-                document.querySelector('.nav-links').classList.remove('active');
-            });
-        });
+    <div class="price-grid">
 
-        // Billing toggle
-        (function() {
-            var toggle = document.getElementById('billing-toggle');
-            var monthlyLabel = document.getElementById('monthly-label');
-            var annualLabel = document.getElementById('annual-label');
-            var isAnnual = false;
+      <div class="plan">
+        <h3>Free</h3>
+        <div class="plan-price">$0</div>
+        <p class="plan-year">Everything below, no card</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span><strong>100 credits</strong> a month — about 25 answers on the fast models</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Course, assignment and file sync in full</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>One device</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>14-day trial of a paid plan</span></li>
+        </ul>
+      </div>
 
-            toggle.addEventListener('click', function() {
-                isAnnual = !isAnnual;
-                toggle.classList.toggle('active', isAnnual);
-                monthlyLabel.classList.toggle('billing-label-active', !isAnnual);
-                annualLabel.classList.toggle('billing-label-active', isAnnual);
+      <div class="plan">
+        <h3>Coursi</h3>
+        <div class="plan-price">$10<span> / month</span></div>
+        <p class="plan-year">or $80 a year</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span><strong>900 credits</strong> a month — roughly 220 fast answers, or 75 on the mid-size models</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Fast and mid-size models</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Up to five devices</span></li>
+        </ul>
+      </div>
 
-                document.querySelectorAll('.pricing-price[data-monthly]').forEach(function(el) {
-                    var monthly = parseInt(el.getAttribute('data-monthly'));
-                    var annual = parseInt(el.getAttribute('data-annual'));
-                    var price = isAnnual ? annual : monthly;
-                    if (price === 0) {
-                        el.innerHTML = '$0';
-                    } else {
-                        el.innerHTML = '$' + price + '<span>/mo</span>';
-                    }
-                });
-            });
-        })();
-    </script>
+      <div class="plan featured">
+        <span class="plan-tag">Most capable</span>
+        <h3>Coursi Pro</h3>
+        <div class="plan-price">$15<span> / month</span></div>
+        <p class="plan-year">or $120 a year</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span><strong>1,500 credits</strong> a month — roughly 375 fast answers, or 125 on the mid-size models</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Every model, including the largest</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Up to five devices</span></li>
+        </ul>
+      </div>
+
+      <div class="plan">
+        <h3>Own key</h3>
+        <div class="plan-price">$5<span> / month</span></div>
+        <p class="plan-year">or $40 a year</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Chat runs on <strong>your</strong> OpenAI, Anthropic or Google key — billed by them, not by us, and never through our servers</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span><strong>200 credits</strong> a month for indexing your files, so you can start without a key</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Up to five devices</span></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <p class="price-note">A credit is a unit of model cost, so a question to a small fast model
+      spends a few and a question to the largest model spends more. The answer counts above are
+      approximate and depend on how much of your material a question pulls in. Subscriptions are
+      billed through the App Store and can be cancelled there at any time.</p>
+  </div>
+</section>
+
+<!-- ── download ─────────────────────────────────────────────────────────── -->
+<section class="download">
+  <div class="wrap">
+    <img class="download-icon" src="assets/icon-256.png" alt="" width="72" height="72">
+    <h2>Get Coursi</h2>
+    <p class="lede">Free on the App Store. Connect Canvas or Learning Suite and your
+       coursework is there in a couple of minutes.</p>
+    <a class="btn btn-primary" href="https://apps.apple.com/us/app/coursi/id6759300377">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+      Download on the App&nbsp;Store
+    </a>
+    <p class="hero-fine">iPhone and iPad · Requires iOS 15 or later</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <a class="brand" href="/">
+      <img src="assets/icon-256.png" alt="" width="28" height="28">
+      Coursi
+    </a>
+    <div class="footer-links" style="margin-left:auto">
+      <a href="terms.html">Terms of Use</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="mailto:support@coursi.dev">Contact</a>
+    </div>
+    <div class="footer-legal">
+      <p>Not affiliated with or endorsed by Instructure or Brigham Young University.
+         Canvas is a trademark of Instructure, Inc.</p>
+      <p>&copy; 2026 Coursi · Tyler Judson</p>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>
